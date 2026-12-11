@@ -258,10 +258,4 @@ The Streamlit application will open in your browser.
 - Add more detailed security reporting.
 - Explore real-time network traffic integration.
 
-## Disclaimer
 
-This project is developed for educational and research purposes. Its predictions are intended to assist network traffic analysis and should not replace professional security investigation.
-
-## Author
-
-Developed as a Machine Learning and Generative AI project focused on network security intelligence.
