@@ -1,0 +1,791 @@
+/* =================================
+   NEON SENTINEL - GLOBAL THEME
+================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --background: #080b16;
+    --surface: #101629;
+    --surface-light: #172139;
+    --cyan: #00e5ff;
+    --purple: #a855f7;
+    --magenta: #ec4899;
+    --text: #e8f0ff;
+    --muted: #8995ad;
+    --border: rgba(0, 229, 255, 0.16);
+}
+
+/* Main application */
+
+.stApp {
+    background:
+        radial-gradient(
+            circle at 15% 10%,
+            rgba(0, 229, 255, 0.08),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 85% 85%,
+            rgba(168, 85, 247, 0.08),
+            transparent 30%
+        ),
+        var(--background);
+
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+}
+
+/* Hide Streamlit default header */
+
+header[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* Main content spacing */
+
+.block-container {
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    max-width: 1500px;
+}
+
+/* Sidebar */
+
+section[data-testid="stSidebar"] {
+    background: #0b1020;
+    border-right: 1px solid var(--border);
+}
+
+section[data-testid="stSidebar"] * {
+    color: var(--text);
+}
+
+/* Headings */
+
+h1, h2, h3 {
+    color: var(--text) !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.5px;
+}
+
+/* Paragraphs */
+
+p, label, span {
+    color: var(--text);
+}
+
+/* Metric cards */
+
+div[data-testid="stMetric"] {
+    background: linear-gradient(
+        145deg,
+        rgba(23, 33, 57, 0.95),
+        rgba(12, 19, 36, 0.95)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 20px;
+
+    box-shadow:
+        0 0 15px rgba(0, 229, 255, 0.04);
+
+    transition: 0.3s ease;
+}
+
+div[data-testid="stMetric"]:hover {
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 20px rgba(0, 229, 255, 0.12);
+
+    transform: translateY(-3px);
+}
+
+/* Metric values */
+
+div[data-testid="stMetricValue"] {
+    color: var(--cyan);
+    font-weight: 800;
+}
+
+/* Buttons */
+
+.stButton > button {
+    background: linear-gradient(
+        100deg,
+        #087e95,
+        #5940a5
+    );
+
+    color: white;
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 10px;
+
+    padding: 0.6rem 1.2rem;
+    font-weight: 600;
+
+    transition: all 0.3s ease;
+}
+
+.stButton > button:hover {
+    border-color: var(--cyan);
+
+    box-shadow:
+        0 0 18px rgba(0, 229, 255, 0.25);
+
+    transform: translateY(-2px);
+}
+
+/* File uploader */
+
+div[data-testid="stFileUploader"] {
+    background: rgba(16, 22, 41, 0.8);
+    border: 1px dashed rgba(0, 229, 255, 0.4);
+    border-radius: 14px;
+    padding: 12px;
+}
+
+/* Dataframes */
+
+div[data-testid="stDataFrame"] {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+/* Expanders */
+
+div[data-testid="stExpander"] {
+    background: rgba(16, 22, 41, 0.8);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+/* Select boxes and input fields */
+
+.stSelectbox div[data-baseweb="select"] > div,
+.stTextInput input,
+.stTextArea textarea {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+    border-radius: 9px;
+}
+
+/* Dividers */
+
+hr {
+    border-color: var(--border);
+}
+
+/* Custom dashboard title */
+
+.dashboard-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 5px;
+}
+
+.dashboard-subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+/* Custom glass cards */
+
+.glass-card {
+    background: linear-gradient(
+        145deg,
+        rgba(23, 33, 57, 0.85),
+        rgba(12, 19, 36, 0.95)
+    );
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px;
+
+    box-shadow:
+        0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Status indicators */
+
+.status-normal {
+    color: #2dd4bf;
+    font-weight: 700;
+}
+
+.status-warning {
+    color: #facc15;
+    font-weight: 700;
+}
+
+.status-danger {
+    color: #fb7185;
+    font-weight: 700;
+}
+
+
+
+
+
+/* =================================
+   SIDEBAR BRANDING
+================================= */
+
+.sidebar-brand {
+    padding: 15px 5px 25px 5px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 25px;
+}
+
+.sidebar-logo {
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: var(--cyan);
+    text-shadow: 0 0 15px rgba(0, 229, 255, 0.4);
+}
+
+.sidebar-tagline {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 2px;
+    margin-top: 5px;
+}
+
+/* =================================
+   DASHBOARD HEADER
+================================= */
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0 25px 0;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 30px;
+}
+
+.header-title {
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--text);
+    letter-spacing: -1px;
+}
+
+.header-subtitle {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.header-status {
+    background: rgba(45, 212, 191, 0.1);
+    border: 1px solid rgba(45, 212, 191, 0.35);
+    color: #2dd4bf;
+    padding: 9px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-dot {
+    display: inline-block;
+    height: 8px;
+    width: 8px;
+    background: #2dd4bf;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 8px #2dd4bf;
+}
+
+
+
+/* =================================
+   DASHBOARD METRIC CARDS
+================================= */
+
+.metric-card {
+    background: linear-gradient(
+        145deg,
+        rgba(20, 30, 52, 0.95),
+        rgba(10, 16, 31, 0.98)
+    );
+
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    min-height: 125px;
+    transition: all 0.3s ease;
+}
+
+.metric-card:hover {
+    border-color: #00e5ff;
+    box-shadow: 0 0 22px rgba(0, 229, 255, 0.12);
+    transform: translateY(-4px);
+}
+
+.metric-label {
+    color: #8995ad;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.metric-value {
+    color: #00e5ff;
+    font-size: 30px;
+    font-weight: 800;
+    margin-top: 12px;
+}
+
+.metric-description {
+    color: #8995ad;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.metric-attack .metric-value {
+    color: #fb7185;
+}
+
+.metric-anomaly .metric-value {
+    color: #facc15;
+}
+
+.metric-highrisk .metric-value {
+    color: #c084fc;
+}
+
+
+/* =================================
+   THREAT DISTRIBUTION PANEL
+================================= */
+
+.section-heading {
+    font-size: 18px;
+    font-weight: 700;
+    color: #e8f0ff;
+    margin-bottom: 5px;
+}
+
+.section-caption {
+    font-size: 12px;
+    color: #8995ad;
+    margin-bottom: 15px;
+}
+
+.chart-panel {
+    background: linear-gradient(
+        145deg,
+        rgba(20, 30, 52, 0.95),
+        rgba(10, 16, 31, 0.98)
+    );
+    border: 1px solid rgba(0, 229, 255, 0.18);
+    border-radius: 16px;
+    padding: 18px;
+}
+
+
+/* =================================
+   NETWORK INTELLIGENCE PANEL
+================================= */
+
+.network-panel {
+    background: linear-gradient(
+        145deg,
+        rgba(16, 25, 47, 0.98),
+        rgba(8, 14, 29, 0.98)
+    );
+    border: 1px solid rgba(0, 229, 255, 0.2);
+    border-radius: 18px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.network-visual {
+    position: relative;
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: radial-gradient(
+        circle,
+        rgba(0, 229, 255, 0.08),
+        transparent 65%
+    );
+}
+
+.network-svg {
+    width: 100%;
+    max-width: 600px;
+}
+
+.network-line {
+    stroke: #00e5ff;
+    stroke-width: 1.5;
+    opacity: 0.55;
+}
+
+.network-node {
+    fill: #00e5ff;
+    filter: drop-shadow(0 0 6px #00e5ff);
+}
+
+.network-center {
+    fill: #a855f7;
+    filter: drop-shadow(0 0 12px #a855f7);
+}
+
+.network-heading {
+    color: #e8f0ff;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.network-caption {
+    color: #8995ad;
+    font-size: 12px;
+}
+
+
+
+/* =================================
+   RECENT ALERTS PANEL
+================================= */
+
+.alert-panel {
+    background: linear-gradient(
+        145deg,
+        rgba(20, 30, 52, 0.95),
+        rgba(10, 16, 31, 0.98)
+    );
+    border: 1px solid rgba(236, 72, 153, 0.2);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 15px;
+}
+
+.alert-title {
+    color: #e8f0ff;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.alert-item {
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    padding: 12px 0;
+}
+
+.alert-item:last-child {
+    border-bottom: none;
+}
+
+.alert-status {
+    color: #fb7185;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.alert-time {
+    color: #8995ad;
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.alert-empty {
+    color: #8995ad;
+    font-size: 13px;
+    padding: 15px 0;
+}
+
+
+/* =================================
+   DATA INGESTION PANEL
+================================= */
+
+.upload-heading {
+    font-size: 20px;
+    font-weight: 800;
+    color: #e8f0ff;
+    margin-bottom: 6px;
+}
+
+.upload-description {
+    font-size: 13px;
+    color: #8995ad;
+    margin-bottom: 18px;
+}
+
+div[data-testid="stFileUploader"] {
+    background: linear-gradient(
+        145deg,
+        rgba(20, 30, 52, 0.95),
+        rgba(10, 16, 31, 0.98)
+    );
+    border: 1px dashed rgba(0, 229, 255, 0.5);
+    border-radius: 16px;
+    padding: 20px;
+    transition: 0.3s ease;
+}
+
+div[data-testid="stFileUploader"]:hover {
+    border-color: #00e5ff;
+    box-shadow: 0 0 18px rgba(0, 229, 255, 0.1);
+}
+
+
+
+/* =================================
+   THREAT INVESTIGATION PANEL
+================================= */
+
+.investigation-heading {
+    font-size: 21px;
+    font-weight: 800;
+    color: #e8f0ff;
+    margin-bottom: 5px;
+}
+
+.investigation-caption {
+    font-size: 12px;
+    color: #8995ad;
+    margin-bottom: 20px;
+}
+
+.investigation-card {
+    background: linear-gradient(
+        145deg,
+        rgba(20, 30, 52, 0.95),
+        rgba(10, 16, 31, 0.98)
+    );
+    border: 1px solid rgba(236, 72, 153, 0.25);
+    border-radius: 16px;
+    padding: 18px;
+    margin-bottom: 15px;
+}
+
+.investigation-count {
+    font-size: 28px;
+    font-weight: 800;
+    color: #fb7185;
+}
+
+.investigation-label {
+    font-size: 12px;
+    color: #8995ad;
+}
+
+
+
+/* =================================
+   INDIVIDUAL RECORD INVESTIGATION
+================================= */
+
+.record-panel {
+    background: linear-gradient(
+        145deg,
+        rgba(20, 30, 52, 0.95),
+        rgba(10, 16, 31, 0.98)
+    );
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 16px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.record-heading {
+    color: #e8f0ff;
+    font-size: 20px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.record-caption {
+    color: #8995ad;
+    font-size: 12px;
+    margin-bottom: 18px;
+}
+
+.record-badge {
+    display: inline-block;
+    padding: 7px 13px;
+    border-radius: 20px;
+    background: rgba(168, 85, 247, 0.12);
+    border: 1px solid rgba(168, 85, 247, 0.4);
+    color: #c084fc;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+
+
+/* =================================
+   SHAP EXPLAINABILITY
+================================= */
+
+.explanation-heading {
+    font-size: 20px;
+    font-weight: 800;
+    color: #00e5ff;
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+.explanation-caption {
+    font-size: 12px;
+    color: #8995ad;
+    margin-bottom: 18px;
+}
+
+/* =================================
+   AI SECURITY REPORT
+================================= */
+
+.ai-report-panel {
+    background: linear-gradient(
+        145deg,
+        rgba(25, 20, 48, 0.95),
+        rgba(12, 16, 34, 0.98)
+    );
+    border: 1px solid rgba(168, 85, 247, 0.35);
+    border-radius: 16px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.ai-report-heading {
+    font-size: 20px;
+    font-weight: 800;
+    color: #c084fc;
+    margin-bottom: 8px;
+}
+
+.ai-report-caption {
+    font-size: 12px;
+    color: #8995ad;
+}
+
+
+
+/* =================================
+   SECURITY ASSESSMENT REPORT
+================================= */
+
+.report-panel {
+    background: linear-gradient(
+        145deg,
+        rgba(16, 25, 47, 0.98),
+        rgba(10, 16, 31, 0.98)
+    );
+    border: 1px solid rgba(0, 229, 255, 0.25);
+    border-radius: 16px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.report-heading {
+    color: #00e5ff;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.report-caption {
+    color: #8995ad;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* =================================
+   ALERT HISTORY
+================================= */
+
+.history-panel {
+    background: linear-gradient(
+        145deg,
+        rgba(25, 20, 48, 0.95),
+        rgba(12, 16, 34, 0.98)
+    );
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 16px;
+    padding: 22px;
+    margin: 20px 0;
+}
+
+.history-heading {
+    color: #c084fc;
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.history-caption {
+    color: #8995ad;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+
+
+/* Improve text visibility in Streamlit alerts */
+div[data-testid="stAlert"] {
+    color: #111827 !important;
+}
+
+div[data-testid="stAlert"] p {
+    color: #111827 !important;
+}
+
+/* Download buttons */
+div[data-testid="stDownloadButton"] button {
+    background-color: #00d9f5 !important;
+    color: #06111f !important;
+    border: none !important;
+}
+
+div[data-testid="stDownloadButton"] button p {
+    color: #06111f !important;
+}
+
+/* General button text */
+.stButton button {
+    color: #06111f !important;
+}
+
+
+
+/* =================================
+   DARK FILE UPLOADER
+================================= */
+
+div[data-testid="stFileUploader"] {
+    background: #101629 !important;
+    border: 1px solid rgba(0, 229, 255, 0.35) !important;
+    border-radius: 14px !important;
+    padding: 15px !important;
+}
+
+/* Upload dropzone */
+div[data-testid="stFileUploaderDropzone"] {
+    background: #101629 !important;
+    border: 1px dashed #00e5ff !important;
+}
+
+/* Uploaded file container */
+div[data-testid="stFileUploader"] [data-testid="stFileUploaderFile"] {
+    background: #172139 !important;
+    border: 1px solid rgba(0, 229, 255, 0.3) !important;
+    border-radius: 8px !important;
+}
+
+/* Uploader text */
+div[data-testid="stFileUploader"] label,
+div[data-testid="stFileUploader"] span,
+div[data-testid="stFileUploader"] small {
+    color: #e8f0ff !important;
+}

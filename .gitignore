@@ -1,0 +1,23 @@
+# Python environment
+venv/
+__pycache__/
+*.py[cod]
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Datasets
+data/raw/
+data/processed/
+data/external/
+
+# Experimental models not used by dashboard
+models/random_forest_model3.pkl
+models/model3_imputation_values.json
+
+# Local database
+database/*.db
+
+# Temporary files
+*.log
+.DS_Store

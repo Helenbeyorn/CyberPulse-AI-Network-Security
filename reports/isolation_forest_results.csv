@@ -1,0 +1,2 @@
+Algorithm,Accuracy,Attack Precision,Attack Recall,Attack F1 Score
+Isolation Forest,0.8725442194131301,0.8577695524024951,0.29383863999248616,0.43772845724679504
