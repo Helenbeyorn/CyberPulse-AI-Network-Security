@@ -615,18 +615,17 @@ if uploaded_files:
                         st.divider()
 
                         st.markdown("""
-                        <div class="ai-report-panel">
+                            <div class="ai-report-panel">
                             <div class="ai-report-heading">
-                                ◈ AI Security Intelligence Report
+                            ◈ AI Security Intelligence Report
                             </div>
-
                             <div class="ai-report-caption">
-                                Natural-language interpretation generated using Llama 3.2
-                                from model predictions and SHAP evidence.
+                            Natural-language interpretation generated using Llama 3.2
+                            from model predictions and SHAP evidence.
                             </div>
-                        </div>
-                        """, unsafe_allow_html=True)
-
+                            </div>
+                            """, unsafe_allow_html=True)
+                        
                         evidence = {
                             "random_forest_prediction": results.loc[
                                 selected_index, "Random_Forest"
